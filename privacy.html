@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — First Move</title>
+  <meta name="description" content="First Move Privacy Policy. We don't collect your data. Simple as that." />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold:      #C9A84C;
+      --gold-lt:   #E2C06E;
+      --gold-dk:   #9B7C32;
+      --bg:        #0a0a0a;
+      --card:      #111111;
+      --white:     #ffffff;
+      --muted:     #777777;
+      --border:    rgba(201,168,76,0.18);
+      --border-s:  rgba(255,255,255,0.06);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--white);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    a { color: var(--gold); text-decoration: none; transition: opacity 0.2s; }
+    a:hover { opacity: 0.72; }
+    img { display: block; }
+
+    /* Nav */
+    nav {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border-s);
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--white);
+    }
+    .nav-brand img {
+      width: 30px; height: 30px;
+      border-radius: 7px;
+    }
+    .nav-brand span { color: var(--gold); }
+
+    .nav-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+    .nav-back:hover { color: var(--gold); opacity: 1; }
+    .nav-back svg { transition: transform 0.2s; }
+    .nav-back:hover svg { transform: translateX(-3px); }
+
+    /* Page */
+    .page {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 72px 24px 100px;
+    }
+
+    .page-header {
+      margin-bottom: 56px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border-s);
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+
+    .page-title {
+      font-size: clamp(34px, 6vw, 50px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .gold-line {
+      width: 44px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      border-radius: 2px;
+      margin-bottom: 24px;
+    }
+
+    .meta {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .meta span {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .meta svg { color: var(--gold); flex-shrink: 0; }
+
+    /* Callout */
+    .callout {
+      background: rgba(201,168,76,0.07);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 26px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      margin-bottom: 52px;
+    }
+    .callout-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+    .callout-text { font-size: 15px; color: rgba(255,255,255,0.82); line-height: 1.65; }
+    .callout-text strong { color: var(--gold); font-weight: 700; }
+
+    /* Sections */
+    .ps {
+      margin-bottom: 44px;
+      padding-bottom: 44px;
+      border-bottom: 1px solid var(--border-s);
+    }
+    .ps:last-of-type { border-bottom: none; margin-bottom: 0; }
+
+    .ps-num {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.6;
+      margin-bottom: 8px;
+    }
+
+    .ps-title {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .ps-body {
+      font-size: 15px;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.75;
+    }
+    .ps-body p + p { margin-top: 12px; }
+
+    /* No-collect grid */
+    .no-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .no-item {
+      background: var(--card);
+      border: 1px solid var(--border-s);
+      border-radius: 11px;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.78);
+      transition: border-color 0.25s;
+    }
+    .no-item:hover { border-color: var(--border); }
+    .no-ico {
+      width: 28px; height: 28px; min-width: 28px;
+      background: rgba(201,168,76,0.1);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+    }
+
+    /* Plain list */
+    .plain-list {
+      list-style: none;
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .plain-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      font-size: 15px;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.6;
+    }
+    .plain-list li::before {
+      content: '';
+      width: 6px; height: 6px; min-width: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      margin-top: 9px;
+      opacity: 0.75;
+    }
+
+    /* Contact card */
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--border-s);
+      border-radius: 14px;
+      padding: 24px;
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: border-color 0.25s;
+    }
+    .contact-card:hover { border-color: var(--border); }
+    .contact-ico {
+      width: 42px; height: 42px; min-width: 42px;
+      background: rgba(201,168,76,0.1);
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+    }
+    .contact-lbl { font-size: 11px; color: var(--muted); font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 3px; }
+    .contact-email { font-size: 15px; font-weight: 600; color: var(--gold); }
+
+    /* Footer */
+    footer {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 28px 24px 48px;
+      border-top: 1px solid var(--border-s);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--white);
+    }
+    .footer-brand img { width: 26px; height: 26px; border-radius: 6px; }
+    .footer-brand span { color: var(--gold); }
+    .footer-copy { font-size: 13px; color: #404040; }
+    .footer-home {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s;
+    }
+    .footer-home:hover { color: var(--gold); opacity: 1; }
+
+    @media (max-width: 600px) {
+      .page { padding: 48px 20px 80px; }
+      .no-grid { grid-template-columns: 1fr; }
+      .meta { flex-direction: column; gap: 10px; }
+      footer { flex-direction: column; text-align: center; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <div class="nav-brand">
+        <img src="logo.png" alt="First Move logo" />
+        First <span>Move</span>
+      </div>
+      <a href="index.html" class="nav-back">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+        Back to Home
+      </a>
+    </div>
+  </nav>
+
+  <main class="page">
+
+    <div class="page-header">
+      <div class="eyebrow">Legal</div>
+      <h1 class="page-title">Privacy Policy</h1>
+      <div class="gold-line"></div>
+      <div class="meta">
+        <span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+          Effective Date: June 5, 2026
+        </span>
+        <span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          App: First Move (iOS)
+        </span>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-icon">✦</div>
+      <div class="callout-text">
+        <strong>The short version:</strong> First Move does not collect, store, or share any personal data — ever. No accounts, no tracking, no internet required. Your privacy is protected by design.
+      </div>
+    </div>
+
+    <!-- 1. Introduction -->
+    <div class="ps">
+      <div class="ps-num">Section 01</div>
+      <h2 class="ps-title">Introduction</h2>
+      <div class="ps-body">
+        <p>This Privacy Policy describes how <strong>First Move</strong> ("we", "us", or "our") handles information in connection with our iOS application (the "App"). We are committed to protecting your privacy.</p>
+        <p>First Move is an iOS app that helps users generate conversation openers and simulate dialogues. The App has two features: the <strong>FM tab</strong> (generate openers for Online or Real Life situations) and the <strong>Explore tab</strong> (browse openers by environment such as gym, street, dating app, or direct chat). The App does not require an internet connection to function, and no data leaves your device.</p>
+        <p>By using the App, you agree to the terms described in this policy. If you do not agree, please discontinue use of the App.</p>
+      </div>
+    </div>
+
+    <!-- 2. Information We Do Not Collect -->
+    <div class="ps">
+      <div class="ps-num">Section 02</div>
+      <h2 class="ps-title">Information We Do Not Collect</h2>
+      <div class="ps-body">
+        <p>First Move is built with a zero-data philosophy. We do not collect, transmit, or store any of the following:</p>
+        <div class="no-grid">
+          <div class="no-item">
+            <div class="no-ico">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            Name or identity
+          </div>
+          <div class="no-item">
+            <div class="no-ico">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            Email address
+          </div>
+          <div class="no-item">
+            <div class="no-ico">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.6a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.93h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8 10.09a16 16 0 0 0 6 6l.86-.86a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 17.5z"/></svg>
+            </div>
+            Phone number
+          </div>
+          <div class="no-item">
+            <div class="no-ico">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            Location data
+          </div>
+          <div class="no-item">
+            <div class="no-ico">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            </div>
+            Device identifiers
+          </div>
+          <div class="no-item">
+            <div class="no-ico">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            Usage or behavioral data
+          </div>
+          <div class="no-item">
+            <div class="no-ico">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            IP address
+          </div>
+          <div class="no-item">
+            <div class="no-ico">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            </div>
+            Any personal data whatsoever
+          </div>
+        </div>
+        <p style="margin-top:18px;">There are no servers, no databases, and no backend infrastructure that receive or process data from your use of the App. Everything stays entirely on your device.</p>
+      </div>
+    </div>
+
+    <!-- 3. No Tracking -->
+    <div class="ps">
+      <div class="ps-num">Section 03</div>
+      <h2 class="ps-title">No Tracking</h2>
+      <div class="ps-body">
+        <p>First Move contains no analytics tools, advertising SDKs, or third-party tracking libraries of any kind. Specifically:</p>
+        <ul class="plain-list">
+          <li>No analytics platforms (e.g. Firebase, Mixpanel, Amplitude) are integrated</li>
+          <li>No advertising networks or attribution SDKs are used</li>
+          <li>No crash reporting services that transmit data off-device are included</li>
+          <li>No cookies or persistent tracking identifiers are set</li>
+          <li>No third-party SDKs that collect or share user data are bundled in the App</li>
+        </ul>
+        <p style="margin-top:14px;">We have no visibility into how you use the App, what situations you enter, or what openers are generated. That information exists only locally on your device.</p>
+      </div>
+    </div>
+
+    <!-- 4. No Internet Connection Required -->
+    <div class="ps">
+      <div class="ps-num">Section 04</div>
+      <h2 class="ps-title">No Internet Connection Required</h2>
+      <div class="ps-body">
+        <p>First Move works entirely offline. The App does not make network requests to external servers. All content — including openers, conversation simulations, and Explore tab material — is bundled locally within the App and does not require or use an internet connection.</p>
+        <p>Because no network communication occurs, there is no possibility of data being transmitted to or from our servers (as there are none).</p>
+      </div>
+    </div>
+
+    <!-- 5. No Account Required -->
+    <div class="ps">
+      <div class="ps-num">Section 05</div>
+      <h2 class="ps-title">No Account Required</h2>
+      <div class="ps-body">
+        <p>First Move requires no registration, sign-up, or login of any kind. You do not need to provide an email address, create a username, or authenticate through any third-party service (such as Apple ID, Google, or Facebook).</p>
+        <p>The App is fully functional from the moment you download it. There is no profile, no account, and nothing to delete — because nothing is ever created.</p>
+      </div>
+    </div>
+
+    <!-- 6. Children's Privacy -->
+    <div class="ps">
+      <div class="ps-num">Section 06</div>
+      <h2 class="ps-title">Children's Privacy</h2>
+      <div class="ps-body">
+        <p>First Move is not directed at children under the age of 13. The App's content is intended for adults. We do not knowingly collect personal information from anyone, including children. Because no data is collected from any user, no data is collected from children either.</p>
+      </div>
+    </div>
+
+    <!-- 7. Changes to This Policy -->
+    <div class="ps">
+      <div class="ps-num">Section 07</div>
+      <h2 class="ps-title">Changes to This Policy</h2>
+      <div class="ps-body">
+        <p>We may update this Privacy Policy from time to time. When we do, we will revise the "Effective Date" at the top of this page. We encourage you to check back periodically.</p>
+        <p>Because we do not collect contact information, we cannot notify you of changes directly. Continued use of the App after any update constitutes your acceptance of the revised policy.</p>
+      </div>
+    </div>
+
+    <!-- 8. Contact -->
+    <div class="ps">
+      <div class="ps-num">Section 08</div>
+      <h2 class="ps-title">Contact</h2>
+      <div class="ps-body">
+        <p>If you have any questions or concerns about this Privacy Policy, reach out:</p>
+        <div class="contact-card">
+          <div class="contact-ico">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+            </svg>
+          </div>
+          <div>
+            <div class="contact-lbl">Email</div>
+            <a href="mailto:den.matvssnko.99@gmail.com" class="contact-email">den.matvssnko.99@gmail.com</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="footer-brand">
+      <img src="logo.png" alt="First Move logo" />
+      First <span>Move</span>
+    </div>
+    <div class="footer-copy">© 2026 First Move. All rights reserved.</div>
+    <a href="index.html" class="footer-home">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+      </svg>
+      Back to Home
+    </a>
+  </footer>
+
+</body>
+</html>

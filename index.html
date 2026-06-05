@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>First Move — Know What to Say</title>
+  <meta name="description" content="First Move gives you the opener — and shows you exactly where the conversation goes. Online or Real Life, always know what to say." />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="First Move — Know What to Say" />
+  <meta property="og:description" content="First Move gives you the opener — and shows you exactly where the conversation goes." />
+  <meta property="og:image" content="logo.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="First Move — Know What to Say" />
+  <meta name="twitter:description" content="First Move gives you the opener — and shows you exactly where the conversation goes." />
+  <meta name="twitter:image" content="logo.png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─────────────────────────────────────────
+       Reset & Tokens
+    ───────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold:      #C9A84C;
+      --gold-lt:   #E2C06E;
+      --gold-dk:   #9B7C32;
+      --bg:        #0a0a0a;
+      --bg-2:      #0d0d0d;
+      --card:      #111111;
+      --card-2:    #151515;
+      --white:     #ffffff;
+      --off:       rgba(255,255,255,0.82);
+      --muted:     #777777;
+      --border:    rgba(201,168,76,0.18);
+      --border-s:  rgba(255,255,255,0.06);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--white);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ─────────────────────────────────────────
+       Keyframes
+    ───────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-14px); }
+    }
+    @keyframes goldPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(201,168,76,0); }
+      50%       { box-shadow: 0 0 28px 8px rgba(201,168,76,0.22); }
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.2; }
+    }
+
+    /* ─────────────────────────────────────────
+       Scroll Reveal
+    ───────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .d1 { transition-delay: 0.08s; }
+    .d2 { transition-delay: 0.18s; }
+    .d3 { transition-delay: 0.28s; }
+    .d4 { transition-delay: 0.38s; }
+
+    /* ─────────────────────────────────────────
+       Layout
+    ───────────────────────────────────────── */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section { padding: 104px 0; }
+
+    .lbl {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .h2 {
+      font-size: clamp(28px, 4.5vw, 44px);
+      font-weight: 800;
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+    }
+
+    .sub {
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.72;
+    }
+
+    .gold-rule {
+      width: 44px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      border-radius: 2px;
+      margin-bottom: 28px;
+    }
+
+    /* ─────────────────────────────────────────
+       App Store Button
+    ───────────────────────────────────────── */
+    .btn-store {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-lt) 50%, var(--gold-dk) 100%);
+      color: #0a0a0a;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 15px 30px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      animation: goldPulse 3.5s ease-in-out infinite;
+      transition: transform 0.2s, box-shadow 0.2s;
+      white-space: nowrap;
+    }
+    .btn-store:hover {
+      transform: translateY(-2px) scale(1.025);
+      box-shadow: 0 14px 40px rgba(201,168,76,0.38);
+    }
+    .btn-store svg { flex-shrink: 0; }
+
+    /* ─────────────────────────────────────────
+       NAV
+    ───────────────────────────────────────── */
+    nav {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 100;
+      padding: 16px 0;
+      background: rgba(10,10,10,0.78);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-bottom: 1px solid var(--border-s);
+      transition: padding 0.3s;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-logo-img {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+    .nav-brand {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .nav-brand span { color: var(--gold); }
+    .nav-pill {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      background: transparent;
+      border: 1.5px solid rgba(201,168,76,0.5);
+      color: var(--gold);
+      padding: 9px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-pill:hover { background: var(--gold); color: #0a0a0a; }
+
+    /* ─────────────────────────────────────────
+       HERO
+    ───────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 140px 0 96px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.035) 1px, transparent 1px);
+      background-size: 64px 64px;
+      pointer-events: none;
+    }
+    #hero::after {
+      content: '';
+      position: absolute;
+      top: -10%;
+      right: -5%;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(201,168,76,0.09) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(201,168,76,0.09);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 6px 14px 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 26px;
+      animation: fadeIn 0.6s ease both;
+    }
+    .badge-dot {
+      width: 6px; height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      animation: blink 2.2s ease-in-out infinite;
+    }
+
+    .hero-h1 {
+      font-size: clamp(40px, 5.5vw, 68px);
+      font-weight: 900;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      margin-bottom: 22px;
+      animation: fadeUp 0.7s ease 0.1s both;
+    }
+    .hero-h1 em {
+      font-style: normal;
+      background: linear-gradient(130deg, var(--gold) 0%, var(--gold-lt) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 17px;
+      color: var(--muted);
+      line-height: 1.72;
+      max-width: 420px;
+      margin-bottom: 38px;
+      animation: fadeUp 0.7s ease 0.2s both;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      animation: fadeUp 0.7s ease 0.3s both;
+    }
+
+    .hero-note {
+      font-size: 12px;
+      color: #555;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .hero-note::before {
+      content: '';
+      width: 5px; height: 5px;
+      background: var(--gold);
+      border-radius: 50%;
+      opacity: 0.5;
+    }
+
+    /* Phone frame with real screenshot */
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      animation: fadeIn 0.9s ease 0.4s both;
+    }
+
+    .phone-wrap {
+      animation: float 5.5s ease-in-out infinite;
+      position: relative;
+    }
+    .phone-wrap::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 380px; height: 380px;
+      background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 65%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .phone-frame {
+      position: relative;
+      z-index: 1;
+      width: 240px;
+      border-radius: 44px;
+      overflow: hidden;
+      box-shadow:
+        0 60px 110px rgba(0,0,0,0.75),
+        0 0 0 1.5px rgba(255,255,255,0.1),
+        inset 0 1px 0 rgba(255,255,255,0.08);
+      background: #000;
+    }
+
+    .phone-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ─────────────────────────────────────────
+       PROBLEM
+    ───────────────────────────────────────── */
+    #problem {
+      border-top: 1px solid var(--border-s);
+      border-bottom: 1px solid var(--border-s);
+    }
+
+    .section-center {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .section-center .sub { margin: 12px auto 0; max-width: 460px; }
+
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .pain-card {
+      background: var(--card);
+      border: 1px solid var(--border-s);
+      border-radius: 20px;
+      padding: 36px 28px 32px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.28s, transform 0.28s;
+    }
+    .pain-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201,168,76,0.5), transparent);
+      opacity: 0;
+      transition: opacity 0.28s;
+    }
+    .pain-card:hover { border-color: var(--border); transform: translateY(-4px); }
+    .pain-card:hover::after { opacity: 1; }
+
+    .pain-num {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      opacity: 0.5;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    .pain-icon {
+      width: 50px; height: 50px;
+      background: rgba(201,168,76,0.09);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+
+    .pain-title {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .pain-body {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ─────────────────────────────────────────
+       HOW IT WORKS
+    ───────────────────────────────────────── */
+    #how {
+      background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+    }
+
+    .how-header {
+      text-align: center;
+      margin-bottom: 72px;
+    }
+    .how-header .gold-rule { margin: 0 auto 28px; }
+    .how-header .sub { margin: 12px auto 0; max-width: 480px; }
+
+    .steps-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      position: relative;
+    }
+    .steps-row::before {
+      content: '';
+      position: absolute;
+      top: 39px;
+      left: calc(33.33% + 4px);
+      right: calc(33.33% + 4px);
+      height: 1px;
+      background: linear-gradient(90deg, var(--border), rgba(201,168,76,0.5), var(--border));
+    }
+
+    .step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 28px;
+    }
+
+    .step-num {
+      width: 78px; height: 78px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: rgba(201,168,76,0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--gold);
+      margin-bottom: 28px;
+      position: relative;
+      z-index: 1;
+      transition: background 0.25s, border-color 0.25s;
+    }
+    .step:hover .step-num { background: rgba(201,168,76,0.14); border-color: var(--gold); }
+
+    .step-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .step-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.65;
+      max-width: 210px;
+    }
+
+    /* ─────────────────────────────────────────
+       FM FEATURE
+    ───────────────────────────────────────── */
+    #fm {
+      border-top: 1px solid var(--border-s);
+    }
+
+    .feat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+
+    .feat-copy .sub { margin-top: 14px; max-width: 400px; }
+
+    .feat-list {
+      list-style: none;
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .feat-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 15px;
+      color: var(--off);
+      line-height: 1.6;
+    }
+    .feat-check {
+      width: 22px; height: 22px;
+      min-width: 22px;
+      border-radius: 50%;
+      background: rgba(201,168,76,0.12);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      margin-top: 2px;
+    }
+
+    /* Dialogue card */
+    .dlg-card {
+      background: var(--card);
+      border: 1px solid var(--border-s);
+      border-radius: 22px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .dlg-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-s);
+      margin-bottom: 4px;
+    }
+    .dlg-avatar {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-dk), var(--gold));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+      color: #0a0a0a;
+    }
+    .dlg-name-col { flex: 1; }
+    .dlg-name { font-size: 14px; font-weight: 700; }
+    .dlg-place { font-size: 11px; color: var(--muted); }
+    .dlg-pill {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gold);
+      background: rgba(201,168,76,0.1);
+      border-radius: 6px;
+      padding: 3px 9px;
+    }
+
+    .dlg-msg {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--off);
+      background: rgba(255,255,255,0.05);
+      border-radius: 12px 12px 12px 3px;
+      padding: 11px 14px;
+      max-width: 80%;
+    }
+    .dlg-msg.you {
+      background: rgba(201,168,76,0.12);
+      border-radius: 12px 12px 3px 12px;
+      margin-left: auto;
+    }
+    .dlg-sender {
+      font-size: 10px;
+      color: var(--muted);
+      margin-bottom: 2px;
+      margin-top: 4px;
+    }
+    .dlg-sender.r { text-align: right; }
+
+    /* ─────────────────────────────────────────
+       EXPLORE FEATURE
+    ───────────────────────────────────────── */
+    #explore {
+      background: linear-gradient(180deg, var(--bg-2) 0%, var(--bg) 100%);
+      border-top: 1px solid var(--border-s);
+    }
+
+    .explore-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .explore-copy .sub { margin-top: 14px; max-width: 380px; }
+
+    .env-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .env-card {
+      background: var(--card);
+      border: 1px solid var(--border-s);
+      border-radius: 18px;
+      padding: 24px 20px;
+      transition: border-color 0.28s, transform 0.28s;
+      position: relative;
+      overflow: hidden;
+    }
+    .env-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201,168,76,0.4), transparent);
+      opacity: 0;
+      transition: opacity 0.28s;
+    }
+    .env-card:hover { border-color: var(--border); transform: translateY(-3px); }
+    .env-card:hover::after { opacity: 1; }
+
+    .env-icon {
+      width: 44px; height: 44px;
+      background: rgba(201,168,76,0.09);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .env-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .env-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* ─────────────────────────────────────────
+       CTA
+    ───────────────────────────────────────── */
+    #cta {
+      background: linear-gradient(160deg, #0f0f0f 0%, var(--bg) 100%);
+      border-top: 1px solid var(--border-s);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    #cta::before {
+      content: '';
+      position: absolute;
+      bottom: -40%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 900px; height: 400px;
+      background: radial-gradient(ellipse, rgba(201,168,76,0.085) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .cta-inner { position: relative; z-index: 1; }
+
+    .cta-h2 {
+      font-size: clamp(32px, 5vw, 54px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .cta-h2 em {
+      font-style: normal;
+      background: linear-gradient(130deg, var(--gold), var(--gold-lt));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .cta-sub {
+      font-size: 17px;
+      color: var(--muted);
+      margin: 0 auto 48px;
+      max-width: 400px;
+    }
+
+    .cta-disclaimer {
+      margin-top: 18px;
+      font-size: 12px;
+      color: #444;
+    }
+
+    /* ─────────────────────────────────────────
+       FOOTER
+    ───────────────────────────────────────── */
+    footer {
+      padding: 36px 0;
+      border-top: 1px solid var(--border-s);
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .footer-brand img {
+      width: 28px; height: 28px;
+      border-radius: 7px;
+    }
+    .footer-brand span { color: var(--gold); }
+    .footer-copy { font-size: 13px; color: #404040; }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a {
+      font-size: 13px;
+      color: #505050;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ─────────────────────────────────────────
+       RESPONSIVE
+    ───────────────────────────────────────── */
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero-visual { order: -1; }
+      .hero-sub { margin-left: auto; margin-right: auto; }
+      .hero-actions { justify-content: center; }
+      .hero-badge { display: inline-flex; margin: 0 auto 26px; }
+      .phone-frame { width: 200px; }
+
+      .pain-grid { grid-template-columns: 1fr; }
+
+      .steps-row { grid-template-columns: 1fr; gap: 48px; }
+      .steps-row::before { display: none; }
+
+      .feat-grid { grid-template-columns: 1fr; gap: 48px; }
+      .explore-grid { grid-template-columns: 1fr; gap: 48px; }
+    }
+
+    @media (max-width: 600px) {
+      section { padding: 72px 0; }
+      .hero-h1 { font-size: 38px; }
+      .phone-frame { width: 180px; }
+      .env-grid { grid-template-columns: 1fr; }
+      footer .footer-inner { flex-direction: column; text-align: center; }
+      .footer-links { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ NAV ══════════════════════════════════ -->
+  <nav>
+    <div class="container nav-inner">
+      <div class="nav-logo-wrap">
+        <img src="logo.png" alt="First Move logo" class="nav-logo-img" />
+        <div class="nav-brand">First <span>Move</span></div>
+      </div>
+      <a href="#cta"><button class="nav-pill">Download App</button></a>
+    </div>
+  </nav>
+
+
+  <!-- ══ HERO ═════════════════════════════════ -->
+  <section id="hero">
+    <div class="container">
+      <div class="hero-grid">
+
+        <div>
+          <div class="hero-badge">
+            <span class="badge-dot"></span>
+            Available on the App Store
+          </div>
+
+          <h1 class="hero-h1">
+            She's right there.<br>
+            You have <em>no idea</em><br>
+            what to say.
+          </h1>
+
+          <p class="hero-sub">
+            First Move gives you the opener — Online or Real Life — and shows you exactly where the conversation goes.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#" class="btn-store">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+              Download on App Store
+            </a>
+            <div class="hero-note">Free to download</div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="phone-wrap">
+            <div class="phone-frame">
+              <img src="screenshot.png" alt="First Move app screenshot" />
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══ PROBLEM ══════════════════════════════ -->
+  <section id="problem">
+    <div class="container">
+
+      <div class="section-center reveal">
+        <div class="lbl">Sound familiar?</div>
+        <h2 class="h2">Every man knows this moment.</h2>
+        <p class="sub">The window opens. Nothing comes out. And by the time something does — she's gone.</p>
+      </div>
+
+      <div class="pain-grid">
+
+        <div class="pain-card reveal d1">
+          <div class="pain-num">01</div>
+          <div class="pain-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <div class="pain-title">You see her. Your mind goes blank.</div>
+          <p class="pain-body">She's right there. Your brain scrambles for something — anything — and comes up empty. The moment vanishes before you can act.</p>
+        </div>
+
+        <div class="pain-card reveal d2">
+          <div class="pain-num">02</div>
+          <div class="pain-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <div class="pain-title">You type something. Delete it. Type again.</div>
+          <p class="pain-body">Too eager. Too casual. Too long. Too nothing. Every draft feels wrong, so you start over — until you've spent 20 minutes on a first message that never gets sent.</p>
+        </div>
+
+        <div class="pain-card reveal d3">
+          <div class="pain-num">03</div>
+          <div class="pain-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+          </div>
+          <div class="pain-title">You never send it.</div>
+          <p class="pain-body">Another match sits on read. Another girl passes by. Not because you weren't interested — because you didn't know what to say and couldn't afford to get it wrong.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══ HOW IT WORKS ══════════════════════════ -->
+  <section id="how">
+    <div class="container">
+
+      <div class="how-header reveal">
+        <div class="lbl">How it works</div>
+        <div class="gold-rule"></div>
+        <h2 class="h2">Three taps to your opener.</h2>
+        <p class="sub">No setup, no prompts, no thinking required. Open the app and you're one tap away.</p>
+      </div>
+
+      <div class="steps-row">
+
+        <div class="step reveal d1">
+          <div class="step-num">01</div>
+          <div class="step-title">Choose Online or Real Life</div>
+          <p class="step-desc">Tell the app where you're approaching. Online — a match, DM, or text. Real Life — the gym, street, or coffee shop.</p>
+        </div>
+
+        <div class="step reveal d2">
+          <div class="step-num">02</div>
+          <div class="step-title">Get your opener instantly</div>
+          <p class="step-desc">First Move generates a natural first message for your exact situation. No generic lines — something you'd actually say.</p>
+        </div>
+
+        <div class="step reveal d3">
+          <div class="step-num">03</div>
+          <div class="step-title">See the full conversation</div>
+          <p class="step-desc">Watch where the small talk leads. See how she might reply — and what to say next — before you even send it.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══ FM FEATURE ════════════════════════════ -->
+  <section id="fm">
+    <div class="container">
+      <div class="feat-grid">
+
+        <!-- Dialogue mockup -->
+        <div class="dlg-card reveal">
+          <div class="dlg-head">
+            <div class="dlg-avatar">A</div>
+            <div class="dlg-name-col">
+              <div class="dlg-name">Anna</div>
+              <div class="dlg-place">Gym · Real Life</div>
+            </div>
+            <div class="dlg-pill">Playful</div>
+          </div>
+
+          <div>
+            <div class="dlg-sender r">You</div>
+            <div class="dlg-msg you">"Hey — do you always look this focused, or is today a competition day?"</div>
+          </div>
+          <div>
+            <div class="dlg-sender">Anna</div>
+            <div class="dlg-msg">"Haha, always. It's the only way to actually get a workout in."</div>
+          </div>
+          <div>
+            <div class="dlg-sender r">You</div>
+            <div class="dlg-msg you">"Fair enough. I'll try to keep up — I'm Alex, by the way."</div>
+          </div>
+          <div>
+            <div class="dlg-sender">Anna</div>
+            <div class="dlg-msg">"Anna 😄 Good luck keeping up."</div>
+          </div>
+        </div>
+
+        <!-- Copy -->
+        <div class="feat-copy reveal d2">
+          <div class="lbl">FM Tab</div>
+          <div class="gold-rule"></div>
+          <h2 class="h2">Not just a line.<br>The full conversation.</h2>
+          <p class="sub">Most apps give you a line and leave you on your own. First Move shows you exactly how it plays out — so you go in confident, not clueless.</p>
+
+          <ul class="feat-list">
+            <li>
+              <div class="feat-check">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              Instant opener for Online or Real Life
+            </li>
+            <li>
+              <div class="feat-check">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              Full simulated dialogue — see where it goes
+            </li>
+            <li>
+              <div class="feat-check">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              Choose her personality type for a realistic preview
+            </li>
+            <li>
+              <div class="feat-check">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              Recently Used — revisit what worked before
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══ EXPLORE FEATURE ══════════════════════ -->
+  <section id="explore">
+    <div class="container">
+      <div class="explore-grid">
+
+        <div class="explore-copy reveal">
+          <div class="lbl">Explore Tab</div>
+          <div class="gold-rule"></div>
+          <h2 class="h2">Every place.<br>Every situation.</h2>
+          <p class="sub">Pick your environment and get openers built for that exact context — each one with a full dialogue showing how the conversation can go.</p>
+        </div>
+
+        <div class="env-grid reveal d2">
+
+          <div class="env-card">
+            <div class="env-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+            </div>
+            <div class="env-title">Gym</div>
+            <p class="env-desc">Openers that don't disrupt her workout — they spark curiosity.</p>
+          </div>
+
+          <div class="env-card">
+            <div class="env-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <div class="env-title">Street</div>
+            <p class="env-desc">You have three seconds and one shot. Use them right.</p>
+          </div>
+
+          <div class="env-card">
+            <div class="env-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+            </div>
+            <div class="env-title">Dating App</div>
+            <p class="env-desc">Stand out from every "hey" with a first message that actually gets a reply.</p>
+          </div>
+
+          <div class="env-card">
+            <div class="env-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <div class="env-title">Direct Chat</div>
+            <p class="env-desc">Instagram, Snapchat, WhatsApp — slide in without it feeling forced.</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══ CTA ════════════════════════════════ -->
+  <section id="cta">
+    <div class="container">
+      <div class="cta-inner reveal">
+        <div class="lbl" style="margin-bottom:20px;">Make your move</div>
+        <h2 class="cta-h2">Stop deleting.<br><em>Start sending.</em></h2>
+        <p class="cta-sub">Download First Move and always know what to say.</p>
+        <a href="#" class="btn-store" style="font-size:16px; padding:18px 38px;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+          Download on the App Store
+        </a>
+        <p class="cta-disclaimer">Free to download · iOS only</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══ FOOTER ════════════════════════════ -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <img src="logo.png" alt="First Move logo" />
+          First <span>Move</span>
+        </div>
+        <div class="footer-copy">© 2026 First Move. All rights reserved.</div>
+        <div class="footer-links">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="mailto:den.matvssnko.99@gmail.com">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ══ JS ════════════════════════════════ -->
+  <script>
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      nav.style.padding = window.scrollY > 60 ? '10px 0' : '16px 0';
+    }, { passive: true });
+  </script>
+
+</body>
+</html>
